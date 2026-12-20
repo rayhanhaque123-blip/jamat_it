@@ -7,8 +7,15 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <title>Voter Information System</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
 :root{--navy:#123b66;--blue:#1769aa;--bg:#f3f6fa;--line:#dce4ed;--muted:#607184;--green:#16824b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#182534;font-family:system-ui,"Noto Sans Bengali",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#edf4fa,#f7f9fc 45%,#e9f4f1);color:#182534;font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif}
+header{background:linear-gradient(120deg,#0b2f53,#1769aa 60%,#16824b);box-shadow:0 5px 22px #123b6628}
+button,input,select{font-family:inherit}button{box-shadow:0 2px 5px #123b6615;transition:transform .12s,filter .12s}button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.card{border-radius:18px;box-shadow:0 8px 25px #1836530c;border-color:#dbe6ef}
+.result{border:1px solid #b8cddd;border-radius:13px;padding:14px;background:linear-gradient(180deg,#fff,#fbfdff);position:relative}
+.result h3{color:#123b66;border-bottom:1px solid #e1eaf2;padding-bottom:9px}
+.field{padding:5px 7px;border-radius:7px;background:#f3f7fb}.field b{color:#46627b}
 header{background:var(--navy);color:#fff;padding:18px 16px}header h1{font-size:21px;margin:0}header p{font-size:12px;margin:5px 0 0;opacity:.86}
 main{max-width:980px;margin:auto;padding:12px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;box-shadow:0 2px 8px #1836530a}
 h2{font-size:17px;margin:0 0 12px}.muted,.hint{color:var(--muted);font-size:13px}.hidden{display:none!important}
@@ -18,16 +25,38 @@ button.secondary{background:#e8eef5;color:#193b5b}button.green{background:var(--
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .status{background:#eef5fb;border-radius:9px;padding:10px;font-size:13px;white-space:pre-wrap;color:#21496e}
 .result{border:1px solid var(--line);border-radius:11px;padding:12px;margin:9px 0;background:#fff}
-.result h3{font-size:16px;margin:0 0 9px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:13px}
+.result h3{font-size:16px;margin:0 0 9px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
 .field{overflow-wrap:anywhere}.field b{color:var(--muted);font-weight:600}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;min-width:110px}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-@media(max-width:560px){.grid,.fields{grid-template-columns:1fr}.card{padding:12px}header{padding:16px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}.card{padding:12px}header{padding:16px}}
+
+/* Search results: polished two-column cards */
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#results .result{margin:0;border:1px solid #c9d9e8;border-radius:16px;padding:15px;background:linear-gradient(145deg,#fff 0%,#f7fbff 100%);box-shadow:0 7px 20px #123b6610}
+#results .result h3{font-size:17px;color:#123b66;line-height:1.45;margin-bottom:12px;border-bottom:2px solid #e4edf5;padding-bottom:10px}
+#results .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#results .field{padding:7px 9px;background:#eef5fb;border:1px solid #e1ebf4;border-radius:9px;line-height:1.45}
+#results .field b{display:block;color:#5b7187;font-size:12px;margin-bottom:2px}
+#results .field.serial-field{background:#fff4bf;border:1px solid #f0cf48;box-shadow:inset 0 -3px 0 #f4d34e}
+#results .field.serial-field b{color:#755b00}
+@media(max-width:560px){#results{grid-template-columns:1fr;gap:11px}#results .result{padding:13px}#results .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 @media print{
- body{background:white;color:#000}header,.no-print,#lock,.upload-card,.search-card,.actions,.topline .no-print{display:none!important}
+ @page{size:A4 portrait;margin:7mm}
+ body{background:#fff!important;color:#111;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif}
+ header,.no-print,#lock,.upload-card,.search-card,.actions,.topline .no-print{display:none!important}
  main{max-width:none;padding:0}.card{border:0;box-shadow:none;margin:0;padding:0}
- .result{break-inside:avoid;border:1px solid #aaa;margin:0 0 10px;padding:10px}
- .result h3{font-size:15px}.fields{grid-template-columns:1fr 1fr}
+ #results{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:3mm;height:282mm}
+ .result{break-inside:avoid;border:1px solid #777;border-radius:0;margin:0;padding:5mm 4mm;min-height:0;position:relative;overflow:visible}
+ .result:before,.result:after{content:"";position:absolute;width:5mm;height:5mm;border-color:#222;border-style:dashed}
+ .result:before{top:-1mm;left:-1mm;border-width:1px 0 0 1px}
+ .result:after{bottom:-1mm;right:-1mm;border-width:0 1px 1px 0}
+ .result h3{font-size:11pt;margin:0 0 2mm;padding-bottom:1.5mm}
+ .fields{grid-template-columns:1fr 1fr;gap:1mm;font-size:8.2pt}
+ .field{background:none;padding:0;line-height:1.25}
  body.print-one .result:not(.print-target){display:none!important}
+ body.print-one #results{display:block;height:auto}
+ body.print-one .print-target{width:100%;min-height:0}
 }
 </style>
 </head>
@@ -73,23 +102,29 @@ button.secondary{background:#e8eef5;color:#193b5b}button.green{background:var(--
 <div class="row no-print" style="flex:0 1 390px"><button class="green" id="copyAll">সব ফলাফল কপি</button><button id="pdfAll">সব ফলাফল PDF</button><button class="green" id="shareAll">সব ফলাফল টেক্সট শেয়ার</button></div></div>
 <div id="results"></div>
 </section>
+<section class="card no-print"><div class="topline"><h2>⭐ পছন্দের তালিকা</h2><button class="secondary" id="showFavorites">পছন্দের তথ্য দেখুন</button></div><p class="hint">যে রেকর্ডে ⭐ পছন্দ বাটন চাপবেন, তা এখানে ডিভাইসে সংরক্ষিত থাকবে।</p><div id="favorites"></div></section>
 <section class="card no-print">
 <button class="secondary" id="clearDataBtn">এই ডিভাইসের ডেটা মুছুন</button>
 <p class="hint">ব্যাকআপ JSON ফাইল নিরাপদে রাখুন। Chrome-এর Site Data মুছে ফেললে ডেটা হারাতে পারে।</p>
 </section>
 </div>
 </main>
+<div id="editModal" class="no-print hidden" style="position:fixed;inset:0;background:#0008;z-index:10;display:flex;align-items:center;justify-content:center;padding:14px"><div class="card" style="width:min(700px,100%);max-height:90vh;overflow:auto"><h2>রেকর্ড এডিট</h2><div id="editInputs" class="grid"></div><div class="row"><button class="secondary" id="cancelEdit">বাতিল</button><button id="saveEdit" class="green">পরিবর্তন সংরক্ষণ</button></div></div></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const DB='voter_json_search_db', STORE='records';
-let db=null,records=[],hits=[];
+let db=null,records=[],hits=[],showFavOnly=false;
+const FAV_KEY='vis_favorites_v2';
+function favorites(){try{return JSON.parse(localStorage.getItem(FAV_KEY)||'[]')}catch{return []}}
+function isFav(r){return favorites().includes(String(r.voter_no||r.serial_no||JSON.stringify(r)))}
+function toggleFav(r){let id=String(r.voter_no||r.serial_no||JSON.stringify(r)),a=favorites();a=a.includes(id)?a.filter(x=>x!==id):[...a,id];localStorage.setItem(FAV_KEY,JSON.stringify(a));render();renderFavorites()}
 const FIELDS=[
  ['serial_no','ক্রমিক নম্বর'],['voter_no','ভোটার নম্বর'],['name','নাম'],['gender','লিঙ্গ'],
  ['father_name','পিতার নাম'],['mother_name','মাতার নাম'],['occupation','পেশা'],
  ['birth_date','জন্ম তারিখ'],['ward_no','ওয়ার্ড নম্বর'],
  ['postcode','পোস্টকোড'],['post_office','ডাকঘর'],['address','ঠিকানা'],
- ['area_code','এলাকা কোড'],['upazila','উপজেলা'],['file','ফাইল']
+ ['area_code','এলাকা কোড'],['upazila','উপজেলা']
 ];
 function openDB(){return new Promise((resolve,reject)=>{let q=indexedDB.open(DB,1);q.onupgradeneeded=()=>{let d=q.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id',autoIncrement:true})};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
 function request(req){return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
@@ -100,18 +135,23 @@ async function loadRecords(){let rows=await allRows();records=rows.map(row=>({..
 function norm(v){return String(v??'').toLocaleLowerCase('bn').normalize('NFKC').replace(/\s+/g,' ').trim()}
 function displayValue(v){if(v===null||v===undefined||v==='')return '—';if(typeof v==='object')return JSON.stringify(v);return String(v)}
 function recordText(r){return FIELDS.map(([k,label])=>label+': '+displayValue(r[k])).join('\n')}
+let editingRecord=null;
+function editRecord(r){editingRecord=r;let box=$('editInputs');box.replaceChildren();Object.entries(r).filter(([k])=>k!=='_id'&&k!=='id').forEach(([k,v])=>{let lab=document.createElement('label');lab.textContent=k;let inp=document.createElement('input');inp.dataset.key=k;inp.value=displayValue(v);lab.append(inp);box.append(lab)});$('editModal').classList.remove('hidden')}
+function renderFavorites(){let box=$('favorites');box.replaceChildren();let favs=records.filter(isFav);if(!favs.length){box.textContent='এখনো কোনো পছন্দের রেকর্ড নেই।';return}favs.forEach(r=>{let d=document.createElement('div');d.className='result';let h=document.createElement('h3');h.textContent=(r.name||'নাম নেই')+' — '+(r.voter_no||'');d.append(h);let t=document.createElement('p');t.textContent=recordText(r);d.append(t);let b=document.createElement('button');b.className='secondary';b.textContent='পছন্দ থেকে সরান';b.onclick=()=>toggleFav(r);d.append(b);box.append(d)})}
 function safeText(el,text){el.textContent=text}
 function render(){let box=$('results');box.replaceChildren();$('resultCount').textContent=`মোট ডেটা: ${records.length.toLocaleString('bn-BD')} • পাওয়া গেছে: ${hits.length.toLocaleString('bn-BD')}`;
  hits.forEach((r,i)=>{let card=document.createElement('article');card.className='result';card.dataset.index=i;
  let h=document.createElement('h3');h.textContent=(r.name||'নাম নেই')+' — '+(r.voter_no||'ভোটার নম্বর নেই');card.append(h);
  let grid=document.createElement('div');grid.className='fields';
- FIELDS.forEach(([k,label])=>{if(r[k]===undefined||r[k]===null||r[k]==='')return;let d=document.createElement('div');d.className='field';let b=document.createElement('b');b.textContent=label+': ';d.append(b,document.createTextNode(displayValue(r[k])));grid.append(d)});
+ FIELDS.forEach(([k,label])=>{if(r[k]===undefined||r[k]===null||r[k]==='')return;let d=document.createElement('div');d.className='field'+(k==='serial_no'?' serial-field':'');let b=document.createElement('b');b.textContent=label;let val=document.createElement('span');val.textContent=displayValue(r[k]);if(k==='serial_no'){val.style.fontFamily='Georgia, "Times New Roman", serif';val.style.fontSize='19px';val.style.fontWeight='800';val.style.letterSpacing='1px';val.style.color='#5b4300'}d.append(b,val);grid.append(d)});
  card.append(grid);
  let actions=document.createElement('div');actions.className='actions no-print';
  let copy=document.createElement('button');copy.className='secondary';copy.textContent='এই তথ্য কপি';copy.onclick=()=>copyText(recordText(r));
  let pdf=document.createElement('button');pdf.textContent='এই তথ্য PDF';pdf.onclick=()=>printOne(card);
  let share=document.createElement('button');share.className='green';share.textContent='টেক্সট শেয়ার';share.onclick=()=>shareText(recordText(r));
- actions.append(copy,pdf,share);card.append(actions);box.append(card);
+ let fav=document.createElement('button');fav.className=isFav(r)?'green':'secondary';fav.textContent=isFav(r)?'★ পছন্দে আছে':'☆ পছন্দ';fav.onclick=()=>toggleFav(r);
+ let edit=document.createElement('button');edit.className='secondary';edit.textContent='✎ এডিট';edit.onclick=()=>editRecord(r);
+ actions.append(copy,pdf,share,fav,edit);card.append(actions);box.append(card);
  });
 }
 async function shareText(s){if(navigator.share){try{await navigator.share({title:'ভোটার তথ্য',text:s});}catch(e){if(e.name!=='AbortError')alert('শেয়ার করা যায়নি: '+e.message)}}else{copyText(s);alert('এই ব্রাউজারে সরাসরি শেয়ার নেই। তথ্য কপি হয়েছে—এখন যে অ্যাপে পাঠাবেন সেখানে পেস্ট করুন।')}}
@@ -140,21 +180,24 @@ function search(){let q=norm($('query').value),field=$('searchField').value,ward
  render();
 }
 db=openDB();
-db.then(async d=>{db=d;await loadRecords();populateWardFilter();$('importStatus').textContent=`সংরক্ষিত রেকর্ড: ${records.length.toLocaleString('bn-BD')}`;$('resultCount').textContent=records.length?'সার্চ করার জন্য লিখুন।':'প্রথমে JSON আপলোড করুন。'}).catch(e=>alert('ডেটা লোড হয়নি: '+e.message));
+db.then(async d=>{db=d;await loadRecords();populateWardFilter();renderFavorites();$('importStatus').textContent=`সংরক্ষিত রেকর্ড: ${records.length.toLocaleString('bn-BD')}`;$('resultCount').textContent=records.length?'সার্চ করার জন্য লিখুন।':'প্রথমে JSON আপলোড করুন。'}).catch(e=>alert('ডেটা লোড হয়নি: '+e.message));
 $('importJson').onclick=async()=>{let f=$('jsonFile').files[0];if(!f){alert('প্রথমে JSON ফাইল নির্বাচন করুন।');return}
  try{let parsed=JSON.parse(await f.text());let arr=Array.isArray(parsed)?parsed:(Array.isArray(parsed.records)?parsed.records:(Array.isArray(parsed.data)?parsed.data:null));if(!arr)throw Error('JSON-এর ভেতরে রেকর্ডের Array পাওয়া যায়নি।');
  if(!arr.length)throw Error('JSON ফাইলে কোনো রেকর্ড নেই।');
  if(!confirm(`ফাইলে ${arr.length}টি রেকর্ড পাওয়া গেছে। আগের ডেটা মুছে এই JSON-এর রেকর্ড সংরক্ষণ করবেন?`))return;
  $('importStatus').textContent='তথ্য সংরক্ষণ হচ্ছে...';
- await clearRows();await addRows(arr);await loadRecords();populateWardFilter();hits=[];render();$('importStatus').textContent=`সফলভাবে ${records.length.toLocaleString('bn-BD')}টি রেকর্ড সংরক্ষিত হয়েছে। এখন সার্চ করুন।`;alert('JSON আপলোড সম্পন্ন হয়েছে।');
+ await clearRows();await addRows(arr);await loadRecords();populateWardFilter();hits=[];render();renderFavorites();$('importStatus').textContent=`সফলভাবে ${records.length.toLocaleString('bn-BD')}টি রেকর্ড সংরক্ষিত হয়েছে। এখন সার্চ করুন।`;alert('JSON আপলোড সম্পন্ন হয়েছে।');
  }catch(e){$('importStatus').textContent='সমস্যা: '+e.message;alert('JSON আপলোড হয়নি: '+e.message)}};
 $('searchBtn').onclick=search;$('query').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+$('cancelEdit').onclick=()=>{$('editModal').classList.add('hidden')};
+$('saveEdit').onclick=async()=>{if(!editingRecord)return;let id=editingRecord._id,updated={...editingRecord};$('editInputs').querySelectorAll('input[data-key]').forEach(x=>updated[x.dataset.key]=x.value);let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put({...updated,id});tx.oncomplete=async()=>{await loadRecords();search();renderFavorites();$('editModal').classList.add('hidden');alert('রেকর্ড পরিবর্তন সংরক্ষিত হয়েছে')};tx.onerror=()=>alert('পরিবর্তন সেভ করা যায়নি')};
+$('showFavorites').onclick=()=>{showFavOnly=!showFavOnly;renderFavorites();$('favorites').scrollIntoView({behavior:'smooth'})};
 $('clearBtn').onclick=()=>{$('query').value='';$('wardFilter').value='';$('genderFilter').value='';hits=[];render();$('resultCount').textContent='সার্চ করার জন্য লিখুন।'};
 $('shareAll').onclick=()=>{if(!hits.length){alert('শেয়ার করার মতো ফলাফল নেই।');return}shareText(hits.map(recordText).join('\n\n--------------------\n\n'))};
 $('copyAll').onclick=()=>{if(!hits.length){alert('কপি করার মতো ফলাফল নেই।');return}copyText(hits.map(recordText).join('\n\n--------------------\n\n'))};
 $('pdfAll').onclick=()=>{if(!hits.length){alert('PDF করার মতো ফলাফল নেই।');return}window.print()};
 $('backupJson').onclick=async()=>{let rows=await allRows();let blob=new Blob([JSON.stringify({format:'VIS-JSON-1',records:rows})],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='voter-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
-$('clearDataBtn').onclick=async()=>{if(!confirm('এই ডিভাইসের সব ভোটার ডেটা মুছে ফেলবেন? আগে ব্যাকআপ নিন।'))return;await clearRows();records=[];hits=[];render();$('importStatus').textContent='সব ডেটা মুছে ফেলা হয়েছে।'};
+$('clearDataBtn').onclick=async()=>{if(!confirm('এই ডিভাইসের সব ভোটার ডেটা মুছে ফেলবেন? আগে ব্যাকআপ নিন।'))return;await clearRows();localStorage.removeItem(FAV_KEY);records=[];hits=[];render();renderFavorites();$('importStatus').textContent='সব ডেটা মুছে ফেলা হয়েছে।'};
 if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn))}
 </script>
 </body></html>
